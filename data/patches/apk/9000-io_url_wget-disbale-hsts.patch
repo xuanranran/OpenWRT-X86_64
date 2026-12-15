@@ -1,0 +1,15 @@
+From: sbwml <admin@cooluc.com>
+Subject: [PATCH] apk: disable HSTS for the wget backend
+
+Adapt sbwml/r4s_build_script commit cf98fb970f25 to the libapk layout.
+Keep host builds from writing to the user's wget HSTS cache.
+
+--- a/libapk/io_url_wget.c
++++ b/libapk/io_url_wget.c
+@@ -23,5 +23,6 @@ struct apk_istream *apk_io_url_istream(struct apk_ctx *ac, const char *url, time_t since)
+ 	argv[i++] = "wget";
+ 	argv[i++] = "-q";
++	argv[i++] = "--no-hsts";
+ 	argv[i++] = "-T";
+ 	argv[i++] = timeout;
+ 	if (ac->url_no_check_certificate) argv[i++] = "--no-check-certificate";

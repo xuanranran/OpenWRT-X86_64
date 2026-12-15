@@ -137,8 +137,8 @@ sed -i 's/ubus_parallel_req 2/ubus_parallel_req 6/g' customfeeds/packages/net/ng
 sed -i '/ubus_parallel_req/a\        ubus_script_timeout 300;' customfeeds/packages/net/nginx/files-luci-support/60_nginx-luci-support
 
 # apk
-mkdir -p package/system/apk/patches
-curl -s $mirror/openwrt/patch/apk/9000-io_url_wget-disbale-hsts.patch > package/system/apk/patches/9000-io_url_wget-disbale-hsts.patch
+install -D -m 0644 "$GITHUB_WORKSPACE/data/patches/apk/9000-io_url_wget-disbale-hsts.patch" \
+    package/system/apk/patches/9000-io_url_wget-disbale-hsts.patch || exit 1
 
 # uwsgi - fix timeout
 sed -i '$a cgi-timeout = 600' customfeeds/packages/net/uwsgi/files-luci-support/luci-*.ini
