@@ -158,13 +158,13 @@ jobs:
 
     - name: Generate release tag
       id: tag
-      if: env.UPLOAD_RELEASE == 'true' && !cancelled()
+      if: env.UPLOAD_RELEASE == 'true' && steps.generate.outputs.GENERATE_STATUS == 'success'
       run: |
           echo "release_tag=$(date +"%Y.%m.%d")-immortalwrt" >> $GITHUB_OUTPUT
           echo "release_date=$(date "+%Y年%m月%d日")" >> $GITHUB_OUTPUT
           KERNEL_VERSION=$(cat $OPENWRTROOT/build_dir/target-*/linux-*/linux-*/include/config/kernel.release)
           echo "release_kernel=$KERNEL_VERSION" >> $GITHUB_OUTPUT
-          touch release.txt
+          : > release.txt
           echo -e "**📥固件说明**: \n" >> release.txt
           echo -e "#### 后台地址: \`192.168.11.1\`\n" >> release.txt
           echo -e "#### 后台密码: \`password\`\n" >> release.txt
@@ -173,7 +173,7 @@ jobs:
 
     - name: Upload firmware to release
       uses: softprops/action-gh-release@master
-      if: steps.tag.outputs.status == 'success' && !cancelled()
+      if: steps.tag.outputs.status == 'success' && env.FIRMWARE != ''
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
