@@ -1,0 +1,78 @@
+From: sbwml <admin@cooluc.com>
+Subject: [PATCH] luci-mod-status: split firewall views and disable the legacy warning
+
+Refresh the nftables.js hunk for LuCI 98ab475989, which also checks
+legacy chain policies. Keep the original firewall menu changes.
+
+--- a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js
++++ b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js
+@@ -795,24 +795,8 @@
+ 		return node;
+ 	},
+ 
+-	checkLegacyRules(ipt4save, ipt6save) {
+-		const legacy = /\n-A |\n:(INPUT|FORWARD|OUTPUT|PREROUTING|POSTROUTING) (?!ACCEPT)[A-Z]+ /;
+-
+-		if (legacy.test(ipt4save) || legacy.test(ipt6save)) {
+-			ui.addNotification(_('Legacy rules detected'), [
+-				E('p', _('There are legacy iptables rules present on the system. Mixing iptables and nftables rules is discouraged and may lead to incomplete traffic filtering.')),
+-				E('button', {
+-					'class': 'btn cbi-button',
+-					'click': function() { location.href = 'nftables/iptables' }
+-				}, _('Open iptables rules overview…'))
+-			], 'warning');
+-		}
+-	},
+-
+ 	render([nft, ipt, ipt6]) {
+ 		const view = E('div');
+-
+-		this.checkLegacyRules(ipt, ipt6);
+ 
+ 		if (!Array.isArray(nft.nftables))
+ 			return E('em', _('No nftables ruleset loaded.'));
+--- a/modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json
++++ b/modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json
+@@ -60,23 +60,39 @@
+ 		}
+ 	},
+ 
+-	"admin/status/nftables": {
++	"admin/status/firewall": {
+ 		"title": "Firewall",
+ 		"order": 3,
++		"action": {
++			"type": "alias",
++			"path": "admin/status/firewall/nftables"
++		},
++		"depends": {
++			"acl": [ "luci-mod-status-firewall" ]
++		}
++	},
++
++	"admin/status/firewall/nftables": {
++		"title": "NFtables Firewall",
++		"order": 1,
+ 		"action": {
+ 			"type": "view",
+ 			"path": "status/nftables"
+ 		},
+ 		"depends": {
+-			"acl": [ "luci-mod-status-firewall" ],
+ 			"fs": { "/usr/sbin/nft": "executable" }
+ 		}
+ 	},
+ 
+-	"admin/status/nftables/iptables": {
++	"admin/status/firewall/iptables": {
++		"title": "IPtables Firewall",
++		"order": 2,
+ 		"action": {
+ 			"type": "view",
+ 			"path": "status/iptables"
++		},
++		"depends": {
++			"fs": { "/usr/sbin/iptables": "executable" }
+ 		}
+ 	},
+ 
