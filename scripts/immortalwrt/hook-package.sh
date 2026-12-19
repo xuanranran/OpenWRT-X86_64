@@ -36,6 +36,10 @@ mkdir -p customfeeds/packages/lang/node/node/scripts
 curl -fsSL "$node_mirror/Makefile" > customfeeds/packages/lang/node/node/Makefile
 curl -fsSL "$node_mirror/scripts/resolve.py" > customfeeds/packages/lang/node/node/scripts/resolve.py
 
+# PCRE2 10.50 uses a parameter named after the terminfo newline macro.
+install -m 0644 "$GITHUB_WORKSPACE/data/patches/zsh/020-pcre2-undef-newline.patch" \
+    customfeeds/packages/utils/zsh/patches/ || exit 1
+
 # Docker
 rm -rf customfeeds/luci/applications/luci-app-dockerman
 git clone https://github.com/sbwml/luci-app-dockerman -b openwrt-25.12 customfeeds/luci/applications/luci-app-dockerman

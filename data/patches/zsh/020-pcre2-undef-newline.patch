@@ -1,0 +1,11 @@
+Subject: [PATCH] zsh: avoid the terminfo newline macro in PCRE2 declarations
+
+PCRE2 10.50 names two parameters newline. The terminfo macro from
+pcre.mdh expands them to a cur_term expression.
+
+--- a/Src/Modules/pcre.c
++++ b/Src/Modules/pcre.c
+@@ -38,2 +38,3 @@
+ #define PCRE2_CODE_UNIT_WIDTH 8
++#undef newline
+ #include <pcre2.h>
