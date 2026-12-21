@@ -36,5 +36,5 @@ echo "src-link routing $routing_feed" >> feeds.conf.default
 sed -i '/src-git telephony/d' feeds.conf.default
 echo "src-link telephony $telephony_feed" >> feeds.conf.default
 
-# Feed metadata is scanned before .config exists. Node needs its target APK architecture.
-CONFIG_TARGET_ARCH_PACKAGES=x86_64 ./scripts/feeds update -a
+# Update feeds
+./scripts/feeds update -a
