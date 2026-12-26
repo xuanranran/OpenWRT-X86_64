@@ -70,7 +70,8 @@ cp -f "$GITHUB_WORKSPACE/data/patches/firewall4/999-01-firewall4-add-fullcone-su
 cp -f "$GITHUB_WORKSPACE/data/patches/firewall4/999-02-firewall4-add-bcm-fullconenat-support.patch" package/network/config/firewall4/patches/999-02-firewall4-add-bcm-fullconenat-support.patch
 # firewall4 now collects lower and layer 3 devices for flow offloading upstream.
 # add custom nft command support
-curl -s $mirror/openwrt/patch/firewall4/100-openwrt-firewall4-add-custom-nft-command-support.patch | patch -p1
+cp -f "$GITHUB_WORKSPACE/data/patches/firewall4/100-fw4-add-custom-nft-command-support.patch" package/network/config/firewall4/patches/
+sed -i '\|^/etc/config/firewall$|a /etc/firewall4.user' package/network/config/firewall4/Makefile
 # fw4 - github mirror
 sed -i 's|$(PROJECT_GIT)/project|https://github.com/openwrt|g' package/network/config/firewall4/Makefile
 # libnftnl
