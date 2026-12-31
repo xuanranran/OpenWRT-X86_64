@@ -1,17 +1,17 @@
 From: sbwml <admin@cooluc.com>
 Subject: [PATCH] luci-mod-status: split firewall views and disable the legacy warning
 
-Refresh the nftables.js hunk for LuCI 98ab475989, which also checks
-legacy chain policies. Keep the original firewall menu changes.
+Refresh the nftables.js hunk for LuCI 6f36718cd1, which now accepts
+iptables-save counters. Keep the original firewall menu changes.
 
 --- a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js
 +++ b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js
-@@ -795,24 +795,8 @@
+@@ -796,24 +796,8 @@
  		return node;
  	},
  
 -	checkLegacyRules(ipt4save, ipt6save) {
--		const legacy = /\n-A |\n:(INPUT|FORWARD|OUTPUT|PREROUTING|POSTROUTING) (?!ACCEPT)[A-Z]+ /;
+-		const legacy = /\n(\[\d+:\d+\] )?-A |\n:(INPUT|FORWARD|OUTPUT|PREROUTING|POSTROUTING) (?!ACCEPT)[A-Z]+ /;
 -
 -		if (legacy.test(ipt4save) || legacy.test(ipt6save)) {
 -			ui.addNotification(_('Legacy rules detected'), [
