@@ -163,7 +163,7 @@ curl -s $mirror/openwrt/patch/luci/0001-luci-mod-system-add-modal-overlay-dialog
 curl -s $mirror/openwrt/patch/luci/0002-luci-mod-status-displays-actual-process-memory-usage.patch | patch -p1
 curl -s $mirror/openwrt/patch/luci/0003-luci-mod-status-storage-index-applicable-only-to-val.patch | patch -p1
 patch --batch --forward --fuzz=0 --no-backup-if-mismatch -p1 < "$GITHUB_WORKSPACE/data/luci/0004-luci-mod-status-firewall-disable-legacy-firewall-rul.patch" || exit 1
-curl -s $mirror/openwrt/patch/luci/0005-luci-mod-system-add-refresh-interval-setting.patch | patch -p1
+patch --batch --forward --fuzz=0 --no-backup-if-mismatch -p1 < "$GITHUB_WORKSPACE/data/luci/0005-luci-mod-system-add-refresh-interval-setting.patch" || exit 1
 curl -s $mirror/openwrt/patch/luci/0006-luci-mod-system-mounts-add-docker-directory-mount-po.patch | patch -p1
 curl -s $mirror/openwrt/patch/luci/0007-luci-mod-system-add-ucitrack-luci-mod-system-zram.js.patch | patch -p1
 patch -p1 < ../../../data/luci/0008-luci-mod-status-dmesg-add-ANSI-terminal-color-and-re.patch
