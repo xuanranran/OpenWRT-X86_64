@@ -1,7 +1,7 @@
 From: sbwml <admin@cooluc.com>
 Subject: [PATCH] fw4: add custom nft command support
 
-Adapt the user hook to firewall4 59a9db83. Run it on a successful
+Adapt the user hook to firewall4 0aaebe8e. Run it on a successful
 ruleset load, including a full reload via update, but not on refresh.
 
 --- /dev/null
@@ -12,20 +12,15 @@ ruleset load, including a full reload via update, but not on refresh.
 +# be executed with each firewall (re-)start.
 --- a/root/sbin/fw4
 +++ b/root/sbin/fw4
-@@ -54,9 +54,10 @@
+@@ -162,6 +162,7 @@
+ 		# Keep what nft lists after a successful load, so that a refresh
  		# can tell whether the table is still the same
- 		rm -f $LOADED
- 
--		ACTION=start \
--			utpl -S $MAIN | nft $VERBOSE -f $STDIN &&
-+		if ACTION=start utpl -S $MAIN | nft $VERBOSE -f $STDIN; then
- 			snapshot >$LOADED
-+			/bin/sh /etc/firewall4.user
-+		fi
+ 		snapshot >$LOADED
++		/bin/sh /etc/firewall4.user
  
  		ACTION=includes \
  			utpl -S $MAIN
-@@ -121,6 +122,7 @@
+@@ -226,6 +227,7 @@
  
  				if [ $lost = 0 ] && nft $VERBOSE -f $NEXT; then
  					snapshot >$LOADED
